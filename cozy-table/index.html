@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guest feedback · The Cozy Table</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/jquery.min.js"></script><script defer src="script.js"></script>
+</head>
+<body>
+  <header><div class="mast"><span class="logo" aria-hidden="true">♡</span>The Cozy Table</div></header>
+  <main class="layout">
+    <aside class="intro">
+      <div class="postcard"><div class="illustration" aria-hidden="true">
+          <i class="spark one">✧</i><i class="spark two">✧</i><i class="spark three">♡</i>
+          <div class="plate"></div><div class="cake"><i class="eye"></i><i class="mouth"></i></div>
+          <div class="caramel"></div><div class="cream"></div><div class="cherry"></div>
+        </div>
+        <h1>A note from <br><em>your table.</em></h1>
+        <p>Good food, happy hearts. Tell us about your experience!</p>
+        <div class="flourish" aria-hidden="true">── ♡ ──</div>
+      </div>
+    </aside>
+    <form action="process.php" method="post" id="feedback" class="paper">
+      <h2>Guest feedback</h2><p class="hint">All fields are required unless marked optional.</p>
+      <section><h3>Your visit</h3>
+        <div class="pair">
+          <label>Customer name<input name="name" autocomplete="name" placeholder="Your name" maxlength="80" required></label>
+          <label>Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required></label>
+        </div>
+        <label>Date of visit<input type="date" name="visit" required></label>
+      </section>
+      <section><h3>Rate your experience</h3><p class="hint">Choose 1 star for poor and 5 for excellent.</p>
+        <div class="rating-grid">
+        <fieldset class="rating"><legend>Overall experience</legend>
+          <div class="stars">
+              <label><input type="radio" name="overall" value="1" required><span aria-hidden="true">★</span><span class="sr">1 star</span></label>
+              <label><input type="radio" name="overall" value="2" required><span aria-hidden="true">★</span><span class="sr">2 stars</span></label>
+              <label><input type="radio" name="overall" value="3" required><span aria-hidden="true">★</span><span class="sr">3 stars</span></label>
+              <label><input type="radio" name="overall" value="4" required><span aria-hidden="true">★</span><span class="sr">4 stars</span></label>
+              <label><input type="radio" name="overall" value="5" required><span aria-hidden="true">★</span><span class="sr">5 stars</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="rating"><legend>Food quality</legend>
+          <div class="stars">
+              <label><input type="radio" name="food" value="1" required><span aria-hidden="true">★</span><span class="sr">1 star</span></label>
+              <label><input type="radio" name="food" value="2" required><span aria-hidden="true">★</span><span class="sr">2 stars</span></label>
+              <label><input type="radio" name="food" value="3" required><span aria-hidden="true">★</span><span class="sr">3 stars</span></label>
+              <label><input type="radio" name="food" value="4" required><span aria-hidden="true">★</span><span class="sr">4 stars</span></label>
+              <label><input type="radio" name="food" value="5" required><span aria-hidden="true">★</span><span class="sr">5 stars</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="rating"><legend>Service quality</legend>
+          <div class="stars">
+              <label><input type="radio" name="service" value="1" required><span aria-hidden="true">★</span><span class="sr">1 star</span></label>
+              <label><input type="radio" name="service" value="2" required><span aria-hidden="true">★</span><span class="sr">2 stars</span></label>
+              <label><input type="radio" name="service" value="3" required><span aria-hidden="true">★</span><span class="sr">3 stars</span></label>
+              <label><input type="radio" name="service" value="4" required><span aria-hidden="true">★</span><span class="sr">4 stars</span></label>
+              <label><input type="radio" name="service" value="5" required><span aria-hidden="true">★</span><span class="sr">5 stars</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="rating"><legend>Restaurant ambience</legend>
+          <div class="stars">
+              <label><input type="radio" name="ambience" value="1" required><span aria-hidden="true">★</span><span class="sr">1 star</span></label>
+              <label><input type="radio" name="ambience" value="2" required><span aria-hidden="true">★</span><span class="sr">2 stars</span></label>
+              <label><input type="radio" name="ambience" value="3" required><span aria-hidden="true">★</span><span class="sr">3 stars</span></label>
+              <label><input type="radio" name="ambience" value="4" required><span aria-hidden="true">★</span><span class="sr">4 stars</span></label>
+              <label><input type="radio" name="ambience" value="5" required><span aria-hidden="true">★</span><span class="sr">5 stars</span></label>
+          </div>
+        </fieldset>
+        </div>
+      </section>
+      <section><h3>A few final thoughts</h3>
+        <label>Favourite part of your visit<select name="favourite" required>
+          <option value="">Choose your favourite</option><option>Food</option><option>Service</option><option>Ambience</option><option>Staff</option><option>Overall Experience</option>
+        </select></label>
+        <fieldset><legend>Would you visit us again?</legend>
+          <div class="choices"><label><input type="radio" name="again" value="Yes" required> Yes</label>
+          <label><input type="radio" name="again" value="No" required> No</label></div>
+        </fieldset>
+        <label>Additional comments <small>(optional)</small><textarea name="comments" maxlength="500" rows="4" placeholder="What made your visit memorable?" aria-describedby="count"></textarea></label>
+        <small id="count">0 / 500</small>
+        <label>Suggestions for improvement <small>(optional)</small><textarea name="suggestions" maxlength="500" rows="3" placeholder="What could we do better next time?"></textarea></label>
+      </section>
+      <div class="actions"><button type="submit">Submit feedback <b aria-hidden="true">♡</b></button><button type="reset">Reset form</button></div>
+    </form>
+  </main>
+  <footer><span aria-hidden="true">♡</span> The Cozy Table</footer>
+</body>
+</html>
